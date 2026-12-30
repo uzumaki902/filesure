@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import type { Anomaly, Filing, TimelineYear } from '../lib/filings/types';
 import { amount, type DisplayUnit } from './StoryHeader';
 
@@ -150,9 +151,13 @@ export default function TimelineFeed({ timeline, anomalies, unit }: Props) {
                   )}
                   <ul className="space-y-2.5">{y.events.slice(0, 8).map(row)}</ul>
                   {y.events.length > 8 && (
-                    <details className="mt-3">
-                      <summary className="inline-flex cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50">
-                        Show {y.events.length - 8} more filings
+                    <details className="group mt-3">
+                      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 [&::-webkit-details-marker]:hidden">
+                        <span>Show {y.events.length - 8} more filings</span>
+                        <ChevronDown
+                          className="h-4 w-4 text-slate-500 transition-transform duration-150 group-open:rotate-180"
+                          aria-hidden="true"
+                        />
                       </summary>
                       <ul className="mt-3 space-y-2.5">{y.events.slice(8, 200).map(row)}</ul>
                       {y.events.length > 200 && (

@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useState, type ChangeEvent } from 'react';
-import { AlertCircle, CheckCircle2, FileJson, RotateCcw } from 'lucide-react';
+import { AlertCircle, CheckCircle2, ChevronDown, FileJson, RotateCcw } from 'lucide-react';
 import { MAX_BYTES, MAX_FILINGS, parseInput, type Parsed } from '../lib/filings/parse';
 
 function formatBytes(bytes: number): string {
@@ -74,14 +74,18 @@ export default function JsonInputDrawer({
   }
 
   return (
-    <details className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900">
+    <details className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 font-semibold text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-900 [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2 text-base">
           <FileJson className="h-4 w-4 text-slate-600" aria-hidden="true" />
           <span>Open another company’s filings</span>
         </span>
-        <span className="text-xs font-medium text-slate-500">
-          Paste JSON or upload .json
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+          <span>Paste JSON or upload .json</span>
+          <ChevronDown
+            className="h-4 w-4 text-slate-500 transition-transform duration-150 group-open:rotate-180"
+            aria-hidden="true"
+          />
         </span>
       </summary>
 
