@@ -27,7 +27,7 @@ export default function AnomaliesPanel({
             What to check
           </h2>
           <p className="text-sm text-slate-600">
-            Automated checks across dates, units, revisions, charges, and missing years.
+            Automated checkss across dates, units, revisions, charges, and missing years.
           </p>
         </div>
 
@@ -68,11 +68,10 @@ export default function AnomaliesPanel({
                 onClick={() => {
                   if (fixUnits !== value) onToggleFixUnits();
                 }}
-                className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${
-                  fixUnits === value
+                className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${fixUnits === value
                     ? 'bg-slate-900 text-white shadow-xs'
                     : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-                }`}
+                  }`}
               >
                 {label}
               </button>
@@ -92,17 +91,15 @@ export default function AnomaliesPanel({
             return (
               <li
                 key={`${a.kind}-${i}`}
-                className={`rounded-xl border border-slate-200 border-l-4 p-4 break-words ${
-                  isCheck ? 'border-l-amber-600 bg-white' : 'border-l-slate-400 bg-slate-50/70'
-                }`}
+                className={`rounded-xl border border-slate-200 border-l-4 p-4 break-words ${isCheck ? 'border-l-amber-600 bg-white' : 'border-l-slate-400 bg-slate-50/70'
+                  }`}
               >
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
-                    className={`rounded-full px-2 py-0.5 font-semibold ${
-                      isCheck
+                    className={`rounded-full px-2 py-0.5 font-semibold ${isCheck
                         ? 'bg-amber-100 text-amber-900'
                         : 'bg-slate-200 text-slate-800'
-                    }`}
+                      }`}
                   >
                     {isCheck ? 'Needs checking' : 'For information'}
                   </span>
