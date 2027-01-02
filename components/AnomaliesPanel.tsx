@@ -27,7 +27,7 @@ export default function AnomaliesPanel({
             What to check
           </h2>
           <p className="text-sm text-slate-600">
-            Automated checkss across dates, units, revisions, charges, and missing years.
+            Automated checkss ssssacross dates, units, revisions, charges, and missing years.
           </p>
         </div>
 
@@ -69,8 +69,8 @@ export default function AnomaliesPanel({
                   if (fixUnits !== value) onToggleFixUnits();
                 }}
                 className={`cursor-pointer rounded-md px-3 py-1.5 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 ${fixUnits === value
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
                   }`}
               >
                 {label}
@@ -97,8 +97,8 @@ export default function AnomaliesPanel({
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span
                     className={`rounded-full px-2 py-0.5 font-semibold ${isCheck
-                        ? 'bg-amber-100 text-amber-900'
-                        : 'bg-slate-200 text-slate-800'
+                      ? 'bg-amber-100 text-amber-900'
+                      : 'bg-slate-200 text-slate-800'
                       }`}
                   >
                     {isCheck ? 'Needs checking' : 'For information'}
